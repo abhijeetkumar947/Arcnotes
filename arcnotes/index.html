@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArcNotes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="drag-strip"></div>
+
+  <button id="expandBtn" class="icon-btn expand hidden" title="Show sidebar (Ctrl+B)"><span class="ic" data-icon="panel"></span></button>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <h1 class="brand">ArcNotes</h1>
+        <button id="themeBtn" class="icon-btn" title="Accent colour"><span class="ic" data-icon="palette"></span></button>
+      </div>
+      <nav id="nav" class="nav"></nav>
+    </aside>
+
+    <div class="resizer" id="resizer" title="Drag to resize · double-click to hide or show"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <div id="searchWrap" class="search">
+          <span class="ic" data-icon="search"></span>
+          <input id="search" type="text" placeholder="Search notes, groups or #tags" />
+          <button id="searchClear" class="x hidden" title="Clear search"><span class="ic" data-icon="close"></span></button>
+        </div>
+        <div id="selbar" class="selbar hidden"></div>
+        <div class="top-actions">
+          <button id="viewBtn" class="tb" title="List view"></button>
+        </div>
+      </header>
+
+      <section class="content" id="content">
+        <div id="heading" class="heading hidden"></div>
+
+        <button id="takebar" class="takebar">
+          <span>Take a note…</span>
+          <span class="tk-hint">Ctrl+N</span>
+        </button>
+
+        <div id="pinLabel" class="sec-label hidden">PINNED</div>
+        <div id="gridPinned" class="grid"></div>
+        <div id="otherLabel" class="sec-label hidden">OTHERS</div>
+        <div id="gridOthers" class="grid"></div>
+        <div id="empty" class="empty hidden"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="popover" class="popover hidden">
+    <div class="pop-title">ACCENT</div>
+    <div id="swatches" class="swatches"></div>
+    <div id="accentName" class="accent-name"></div>
+  </div>
+
+  <!-- Note editor (opens when you click a card or "Take a note…") -->
+  <div id="editorBack" class="ed-back hidden">
+    <div id="editor" class="ed" role="dialog" aria-label="Note">
+      <div class="ed-top">
+        <input id="eTitle" class="ed-title" type="text" placeholder="Title" maxlength="200" />
+        <div id="eTagbar" class="tagbar">
+          <input id="eTagInput" class="tag-input" type="text" placeholder="# add tag" maxlength="24" spellcheck="false" />
+        </div>
+      </div>
+      <textarea id="eBody" class="ed-body" placeholder="Take a note…" spellcheck="false"></textarea>
+      <div class="ed-foot">
+        <button id="ePinBtn" class="tb" title="Pin to top"></button>
+        <button id="eGroupBtn" class="tb txt" title="Move to group"><span class="ic" data-icon="folder"></span><span id="eGroupLbl">No group</span></button>
+        <button id="eColorBtn" class="tb" title="Note colour"><span class="ic" data-icon="palette"></span></button>
+        <button id="eSaveBtn" class="tb" title="Save to PC (Ctrl+S)"><span class="ic" data-icon="save"></span></button>
+        <button id="eDelBtn" class="tb danger" title="Delete note"><span class="ic" data-icon="trash"></span></button>
+        <span id="eStamp" class="stamp"></span>
+        <button id="eCloseBtn" class="btn primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ctx" class="ctx hidden"></div>
+
+  <!-- Confirm / prompt dialog -->
+  <div id="modal" class="modal-back hidden">
+    <div class="modal">
+      <h2 id="mTitle"></h2>
+      <p id="mText"></p>
+      <input id="mInput" class="m-input hidden" type="text" maxlength="60" />
+      <div class="modal-actions">
+        <button id="mCancel" class="btn">Cancel</button>
+        <button id="mOk" class="btn primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

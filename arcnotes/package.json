@@ -1,0 +1,31 @@
+{
+  "name": "arcnotes",
+  "version": "1.0.0",
+  "description": "ArcNotes - a fast notes app for Windows",
+  "main": "main.js",
+  "author": "Abhijeet-kr",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.arcnotes.app",
+    "productName": "ArcNotes",
+    "files": ["main.js", "preload.js", "index.html", "styles.css", "renderer.js", "build/**/*"],
+    "directories": { "output": "dist" },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
